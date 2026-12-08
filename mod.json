@@ -3,12 +3,12 @@
   "tinkerglass": ">=0.3.0-0 <0.4.0",
   "id": "background",
   "name": "Background",
-  "version": "4.5.1",
+  "version": "4.5.2",
   "summary": "A calm background for the home screen, drawn on the goggles, or your own picture.",
   "description": "Choose the home screen background on the goggles (More → tinkerglass settings → Background): the tinkerglass mark on contour lines, Aurora, Stars or Contours, all dark and quiet behind the menus, shipped as pictures with the mod; your own picture (pick it in the app, it is converted to a 1920×1080 JPEG in the browser); or DJI's. The stock pictures stay untouched.",
   "authors": [
-    { "name": "grom-labs" },
-    { "name": "Zuim" }
+    { "name": "grom-labs", "github": "https://github.com/grom-labs", "website": "https://toolya.dev" },
+    { "name": "Zuim", "github": "https://github.com/zuim" }
   ],
   "license": "AGPL-3.0-or-later",
   "links": { "source": "https://github.com/tinkerglass-org/tinkerglass-mod-background" },
