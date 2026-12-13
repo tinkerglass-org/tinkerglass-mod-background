@@ -25,7 +25,7 @@ Each preset is a 1920×1080 baseline JPEG in [assets/](assets) (4:4:4 with the s
 tables, like DJI's own pictures; quality 80; 60–170 KB, about 380 KB together), installed with the
 mod to `mods/background/assets/<name>.jpg`. The web app bundles the same files and shows them as
 tiles in the Background card, with a Custom tile (your picture, or an upload) and DJI's (read from
-the goggles), the chosen one marked; a click chooses it and the goggles show it at once. They were generated once from the code that used to draw them
+the goggles through the panel file-read operation), the chosen one marked; a click chooses it and the goggles show it at once. The preview requires an app with that operation. They were generated once from the code that used to draw them
 (version 4.1 drew them on the goggles on first use; that generator is gone, and the old cache
 files `data/background/gen-*.jpg` are removed when the mod starts). To change or add a picture:
 put the JPEG (file name = the option's name in lower case) next to the others
