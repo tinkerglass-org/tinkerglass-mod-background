@@ -47,4 +47,4 @@ separately from the encoder that made them, and meets the checks above; the choi
 fallbacks (unknown values, no uploaded picture, version 2 settings); the settings schema.
 
 Planned: slow procedural motion on the video plane under a transparent UI background; it
-needs checks on the goggles first ([docs/architecture.md](../../docs/architecture.md#backgrounds)).
+needs checks on the goggles first ([docs/architecture.md](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/architecture.md#backgrounds)).
