@@ -4,7 +4,7 @@
   // the site); "Custom" shows your uploaded picture, or asks for one: a picked picture is
   // converted to a 1920×1080 JPEG in the browser, uploaded and chosen.
   import { onDestroy } from "svelte";
-  import { panelPaths, type PanelClient } from "#tg/panel";
+  import type { PanelClient } from "#tg/panel";
   import { toScreenJpeg } from "./image.ts";
 
   const MINE = "My picture", STOCK = "DJI picture";
@@ -18,13 +18,11 @@
 
   let chosen = $state<string | null>(null);
   let mine = $state<string | null>(null);     // object URL of the uploaded picture, null: none
-  let stock = $state<string | null>(null);
   let file = $state<File | null>(null);       // the picture picked in this visit (fill/fit redo it)
   let fit = $state<"cover" | "contain">("cover");
   let working = $state(false);
   let input: HTMLInputElement | undefined = $state();
   let error = $state("");
-  let stockError = $state("");
 
   const presets = $derived((manifest.config?.picture.options ?? []).filter((o) => pictureOf(o)));
   const locked = $derived(working);
@@ -43,12 +41,8 @@
   void client.readData("image").then((bytes) => {
     if (alive && bytes?.length) setMine(toUrl(bytes));
   }, (e) => { if (alive) error = e instanceof Error ? e.message : String(e); });
-  void client.readFile(panelPaths.stockBackground).then((bytes) => {
-    if (!bytes.length) throw new Error("stock background is empty");
-    if (alive) stock = toUrl(bytes);
-  }).catch((e) => { if (alive) stockError = `DJI preview: ${e instanceof Error ? e.message : String(e)}`; });
   const poll = setInterval(() => void refresh(), 5000);
-  onDestroy(() => { alive = false; clearInterval(poll); setMine(null); if (stock) URL.revokeObjectURL(stock); });
+  onDestroy(() => { alive = false; clearInterval(poll); setMine(null); });
 
   async function choose(name: string) {
     if (chosen === name) return;
@@ -120,8 +114,7 @@
     </button>
     <button type="button" class="tile" class:on={chosen === STOCK} role="radio" aria-checked={chosen === STOCK}
       onclick={() => choose(STOCK)} disabled={locked}>
-      {#if stock}<img src={stock} alt="" width="1920" height="1080" />
-      {:else}<span class="empty" aria-hidden="true"></span>{/if}
+      <span class="empty" aria-hidden="true"></span>
       <span class="small">DJI</span>
     </button>
   </div>
@@ -138,8 +131,7 @@
       {/if}
     </div>
   {/if}
-  <p class="small muted">Select a background and preview it live on the goggles. You can also choose it there: More → tinkerglass → Settings → Background.</p>
-  {#if stockError}<p class="small" role="alert">{stockError}</p>{/if}
+  <p class="small muted">Shows on the goggles at once. Also chosen there: More → tinkerglass → Mods → Background.</p>
   {#if error}<p class="small" role="alert">{error}</p>{/if}
 </div>
 
