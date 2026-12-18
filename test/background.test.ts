@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { hostC } from "../../../host/testing.ts";
+import { buildPanelHtml } from "../../../host/cli/src/panel-build.ts";
 import { fileURLToPath } from "node:url";
 import type { BundleMod } from "../../../host/core/src/bundle.ts";
 import { validateManifest } from "../../../host/core/src/mod/manifest.ts";
@@ -116,4 +117,11 @@ test("a preset's file is assets/<slug>.jpg below the mod's installed files", () 
     assert.equal(slug, name.toLowerCase(), "the web panel finds the picture by the lower case name");
     assert.equal(run(["path", name, "/vendor/x/mods/background"])[0][0], `/vendor/x/mods/background/assets/${slug}.jpg`);
   }
+});
+
+test("the built panel page carries the full third-party notices the browser receives", async () => {
+  const notices = readFileSync(resolve(HERE, "../THIRD-PARTY-NOTICES"), "utf8");
+  assert.ok(!notices.includes("--"), "the notices must stay inside one HTML comment");
+  const html = await buildPanelHtml(resolve(HERE, "../../.."), resolve(HERE, ".."));
+  assert.ok(html.includes(`<!--\n${notices}-->`), "the minified, inlined page keeps the notices, as shipped in the ZIP");
 });
