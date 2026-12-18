@@ -56,7 +56,7 @@ test("the settings app gets the picture choice", () => {
 
 test("the mod ships its pictures as assets and compiles no generator", () => {
   assert.deepEqual(manifest.build!.preload!.src, ["background.c"]);
-  assert.deepEqual(manifest.assets, ["assets/*.jpg"]);
+  assert.deepEqual(manifest.assets, ["assets/*.jpg", "LICENSE", "NOTICE", "THIRD-PARTY-NOTICES"]);
   const files = presets().map(([, slug]) => `${slug}.jpg`).sort();
   assert.deepEqual(readdirSync(ASSETS).sort(), files, "one picture per preset, nothing else");
 });
