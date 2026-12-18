@@ -25,7 +25,10 @@
     "keeps your own picture in its data folder"
   ],
   "assets": [
-    "assets/*.jpg"
+    "assets/*.jpg",
+    "LICENSE",
+    "NOTICE",
+    "THIRD-PARTY-NOTICES"
   ],
   "build": {
     "preload": {
