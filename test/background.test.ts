@@ -125,3 +125,8 @@ test("the built panel page carries the full third-party notices the browser rece
   const html = await buildPanelHtml(resolve(HERE, "../../.."), resolve(HERE, ".."));
   assert.ok(html.includes(`<!--\n${notices}-->`), "the minified, inlined page keeps the notices, as shipped in the ZIP");
 });
+
+test("the mod looks for the uploaded picture under the name the app stores it, on every platform", () => {
+  const source = readFileSync(resolve(HERE, "../background.c"), "utf8");
+  assert.equal(/^#define MINE "(.+)"$/m.exec(source)?.[1], manifest.data!.image.file);
+});
