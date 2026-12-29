@@ -40,7 +40,7 @@
   "build": {
     "preload": {
       "src": [
-        "background.c"
+        "src/mod.c"
       ],
       "cflags": [
         "-U_FORTIFY_SOURCE"
