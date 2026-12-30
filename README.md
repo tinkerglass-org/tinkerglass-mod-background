@@ -3,7 +3,7 @@
 Chooses the home screen (idle) background of the goggles: More → tinkerglass → Mods → Background (on the
 Goggles N3 tinkerglass is in the main menu). Fresh installs show the tinkerglass background.
 
-Runs on the Goggles 3 (firmware 01.00.1600) and the Goggles N3 (01.00.0900).
+Runs on the Goggles 3 (firmware 01.00.1600) and the Goggles N3 (01.00.1500).
 DJI's screensaver is left as it is: it changes pictures while the goggles are worn but idle.
 
 | Background | What it is |
