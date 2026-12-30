@@ -32,7 +32,7 @@ the goggles), the chosen one marked; a click chooses it and the goggles show it 
 (version 4.1 drew them on the goggles on first use; that generator is gone, and the old cache
 files `data/background/gen-*.jpg` are removed when the mod starts). To change or add a picture:
 put the JPEG (file name = the option's name in lower case) next to the others
-and add the option to [mod.json](mod.json) and the table in [choice.h](choice.h); the tests check
+and add the option to [mod.json](mod.json) and the table in [choice.h](src/choice.h); the tests check
 that they agree, that each is a 1920×1080 baseline JPEG under 200 KB, dark behind the menu, the
 status and the notifications.
 

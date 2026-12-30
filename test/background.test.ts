@@ -56,7 +56,7 @@ test("the settings app gets the picture choice", () => {
 });
 
 test("the mod ships its pictures as assets and compiles no generator", () => {
-  assert.deepEqual(manifest.build!.preload!.src, ["background.c"]);
+  assert.deepEqual(manifest.build!.preload!.src, ["src/mod.c"]);
   assert.deepEqual(manifest.assets, ["assets/*.jpg", "LICENSE", "NOTICE", "THIRD-PARTY-NOTICES"]);
   const files = presets().map(([, slug]) => `${slug}.jpg`).sort();
   assert.deepEqual(readdirSync(ASSETS).sort(), files, "one picture per preset, nothing else");
@@ -127,6 +127,6 @@ test("the built panel page carries the full third-party notices the browser rece
 });
 
 test("the mod looks for the uploaded picture under the name the app stores it, on every platform", () => {
-  const source = readFileSync(resolve(HERE, "../background.c"), "utf8");
+  const source = readFileSync(resolve(HERE, "../src/mod.c"), "utf8");
   assert.equal(/^#define MINE "(.+)"$/m.exec(source)?.[1], manifest.data!.image.file);
 });

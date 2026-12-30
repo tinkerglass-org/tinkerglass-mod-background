@@ -10,7 +10,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "../choice.h"
+#include "../src/choice.h"
 
 static const char *what(int c) {
     return c == BG_STOCK ? "stock" : c == BG_MINE ? "mine" : BG_PRESETS[c].slug;
